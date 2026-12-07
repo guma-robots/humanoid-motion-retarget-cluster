@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humanoid-motion-retarget-cluster"
+version = "1.0.0"
+description = "Zero-dependency 0.90x soft-limit humanoid motion descriptor QA tool, deterministic clustering, and static HTML scatter-plot exporter."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
+
+[project.scripts]
+motion-cluster-cli = "motion_retarget_cluster.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
