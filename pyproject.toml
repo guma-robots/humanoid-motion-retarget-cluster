@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "humanoid-motion-retarget-cluster"
-version = "2.0.0"
+version = "2.0.1"
 description = "Pure-Python BVH/NPZ to Unitree G1 (29-DoF) & H2-X (31-DoF) kinematic retargeter, NumPy/MuJoCo interchange .npz exporter, browser skeleton playback & 0.90x joint-limit heatmap viewer, and motion clustering."
 readme = "README.md"
 license = {text = "Apache-2.0"}

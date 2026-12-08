@@ -7,3 +7,5 @@ build/
 .env
 *.npz
 *.bvh
+!examples/sample_walk_wave.bvh
+!src/motion_retarget_cluster/data/sample_walk_wave.bvh

@@ -91,7 +91,7 @@ class TestNpyAndNpzIo(unittest.TestCase):
 
 class TestBvhParserAndRetargeter(unittest.TestCase):
     def test_version_is_2_0_0(self) -> None:
-        self.assertEqual(__version__, "2.0.0")
+        self.assertEqual(__version__, "2.0.1")
 
     def test_parse_bundled_sample_bvh(self) -> None:
         bvh_path = default_sample_bvh_path()

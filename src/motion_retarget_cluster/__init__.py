@@ -18,7 +18,7 @@ from .retargeter import (
 )
 from .visualizer import export_cluster_html
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 __all__ = [
     "__version__",
