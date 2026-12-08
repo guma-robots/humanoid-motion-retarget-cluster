@@ -1,18 +1,28 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "humanoid-motion-retarget-cluster"
-version = "1.0.0"
-description = "Zero-dependency 0.90x soft-limit humanoid motion descriptor QA tool, deterministic clustering, and static HTML scatter-plot exporter."
+version = "2.0.0"
+description = "Pure-Python BVH/NPZ to Unitree G1 (29-DoF) & H2-X (31-DoF) kinematic retargeter, NumPy/MuJoCo interchange .npz exporter, browser skeleton playback & 0.90x joint-limit heatmap viewer, and motion clustering."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
+dependencies = []
 authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
+keywords = ["unitree", "unitree-g1", "unitree-h2", "motion-retargeting", "bvh", "mujoco", "humanoid", "robotics"]
 
 [project.scripts]
 motion-cluster-cli = "motion_retarget_cluster.cli:main"
+motion-retarget = "motion_retarget_cluster.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/humanoid-motion-retarget-cluster"
+Repository = "https://github.com/guma-robots/humanoid-motion-retarget-cluster"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+motion_retarget_cluster = ["data/*.bvh"]

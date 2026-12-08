@@ -1,0 +1,3 @@
+include LICENSE NOTICE README.md README_zh.md
+include examples/*.json examples/*.bvh
+include src/motion_retarget_cluster/data/*.bvh

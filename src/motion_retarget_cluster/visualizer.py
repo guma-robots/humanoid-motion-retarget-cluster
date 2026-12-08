@@ -8,7 +8,7 @@ from typing import Any, Dict
 
 
 def export_cluster_html(report: Dict[str, Any], out_html: Path) -> Dict[str, Any]:
-    payload = json.dumps(report, separators=(",", ":"), allow_nan=False).replace("</", "<\/")
+    payload = json.dumps(report, separators=(",", ":"), allow_nan=False).replace("</", r"<\/")
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

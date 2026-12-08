@@ -1,62 +1,105 @@
-> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
-
 <div align="center">
   <h1>Humanoid Motion Retarget &amp; Cluster</h1>
-  <p><strong>Motion retargeting quality checks, joint-limit screening, pure-Python clustering, and interactive HTML5 scatter-plot viewer for Unitree G1 and H2-X.</strong></p>
+  <p><strong>Zero-dependency BVH / NPZ kinematic retargeter for Unitree G1 (29-DoF) &amp; H2-X (31-DoF), NumPy / MuJoCo interchange <code>.npz</code> exporter, interactive browser skeleton playback &amp; <code>0.90x</code> joint-limit heatmap viewer, and deterministic motion clustering.</strong></p>
   <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
-    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-    <img src="https://img.shields.io/badge/Robots-Unitree_G1_%7C_H2--X-0F172A?style=flat-square" alt="Unitree G1 and H2-X">
-    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+    <span>🌎 <strong>English</strong></span> |
+    <a href="README_zh.md">🇨🇳 简体中文</a>
+  </p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="Apache 2.0 License"></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
+    <img src="https://img.shields.io/badge/Version-v2.0.0-16A34A?style=flat-square" alt="v2.0.0">
+    <img src="https://img.shields.io/badge/Robots-Unitree_G1_29DoF%20%7C%20H2--X_31DoF-0F172A?style=flat-square" alt="Unitree G1 and H2-X">
+    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Part_of-GUMA_Unitree_Toolkit-F59E0B?style=flat-square" alt="Part of GUMA Unitree Toolkit"></a>
   </p>
 </div>
+
+## 🎬 Real-Hardware Motion Transfer &amp; Choreography Demos
+
+> Click either GIF to view the full **1080p MP4** clip.
 
 <table>
   <tr>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/assets/github-media/vid_motion_studio_retarget_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_motion_studio_retarget.gif" width="100%" alt="Physics-Based Motion Retargeting for Unitree G1"></a><br>
-      <strong>Physics Motion Retargeting</strong><br><sub>Click for 1080p clip — video-to-G1 motion transfer</sub>
+      <strong>Motion Retargeting to Unitree G1</strong><br><sub>Kinematic &amp; physics motion transfer workflow (click for 1080p)</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/assets/github-media/vid_g1_stage_choreo_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_stage_choreo.gif" width="100%" alt="Unitree G1 Multi-Robot Choreography"></a><br>
-      <strong>Unitree G1 Stage Choreography</strong><br><sub>Click for 1080p clip — multi-G1 synchronized routines</sub>
+      <strong>Unitree G1 Multi-Robot Choreography</strong><br><sub>Synchronized multi-G1 motion library execution (click for 1080p)</sub>
     </td>
   </tr>
 </table>
 
-## What It Does
+## ⚡ 30-Second Quickstart (`v2.0.0`)
 
-- **Kinematic Safety Screening (`0.90x`)**: Flags motion descriptors that approach joint position, velocity, or balance margins before deployment.
-- **Pure-Python Clustering &amp; PCA**: Groups large motion libraries by kinematic similarity with no external ML runtime required.
-- **Standalone HTML5 Viewer**: Exports a self-contained interactive scatter plot (`motion_clusters.html`) to inspect clusters in any browser.
-
-## ⚡ Quickstart
+Runs cleanly on **pure Python `3.10+` with zero external dependencies** (exports native NumPy `.npz` joint/root interchange archives readable directly by `numpy.load()` and MuJoCo replay pipelines; note that `unitree_rl_mjlab` training pipelines additionally require a forward-kinematics pass to populate simulator-specific `body_pos_w` / `body_quat_w` tensors):
 
 ```bash
-pip install --no-deps git+https://github.com/guma-robots/humanoid-motion-retarget-cluster.git
+# 1. Install
+pip install git+https://github.com/guma-robots/humanoid-motion-retarget-cluster.git
+
+# 2. Retarget the bundled sample BVH clip to Unitree G1 (29-DoF) @ 50 Hz with 0.90x limits + standalone HTML playback
+#    (works from any directory; pass --input your_clip.bvh to retarget your own mocap file)
+motion-retarget retarget --robot g1_29dof --fps 50 --out g1_walk_wave.npz --html-out preview.html --strict
+
+# 3. Inspect any .npz motion clip and run signed 0.90x joint-limit, step-velocity & root-stability QA
+motion-retarget inspect --input g1_walk_wave.npz --strict
+
+# 4. Launch the interactive browser skeleton playback & 29/31-DoF joint-limit heatmap viewer
+motion-retarget serve --input g1_walk_wave.npz --port 8770
+# -> Open http://127.0.0.1:8770 (Play/Pause Space, scrub frames, inspect per-joint % limit heatmap, download .npz)
+
+# 5. Retarget to Unitree H2-X (31-DoF, research & static display scope)
+motion-retarget retarget --robot h2x_31dof --out h2x_walk_wave.npz --strict
+
+# 6. Legacy v1.0.0 deterministic clustering (from a repository checkout)
 motion-cluster-cli --input examples/synthetic_motion_descriptors.json --k 4 --html-out motion_clusters.html --strict
 ```
 
-## 🚀 Production Choreography with GUMA Motion Studio
+## ✨ What's New in `v2.0.0`
 
-<p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/studio_ui_showcase.png" width="96%" alt="GUMA Motion Studio and GUMA Robots Studio Showcase">
-</p>
+| Component | Module | What It Does |
+| --- | --- | --- |
+| **Standards-Compliant BVH Parser** | `bvh_parser.py` | Parses `HIERARCHY` / `MOTION` BVH clips in arbitrary Euler orders (`ZXY`, `XYZ`, `ZYX`, ...), auto-detects `cm` vs `m` skeleton scale, and conjugates Y-up mocap frames into right-handed Z-up robotics frames |
+| **Kinematic G1 / H2-X Retargeter** | `retargeter.py` | Maps Mixamo / CMU / standard humanoid bone hierarchies to official Unitree G1 (`29-DoF`) &amp; H2-X (`31-DoF`) joint orderings with temporal resampling (linear + quaternion SLERP), zero-phase smoothing, exact `0.90x` soft-limit &amp; velocity slew clamping, and full 3D skeleton FK |
+| **Zero-Dep NumPy `.npz` I/O** | `npy_io.py` | Pure-Python `.npy` v1.0 / `.npz` encoder &amp; decoder exporting standard joint/root interchange arrays (`fps`, `dof_pos`, `dof_vel`, `joint_pos`, `joint_vel`, `root_pos`, `root_rot`, `root_quat_wxyz`, `root_lin_vel`, `root_ang_vel`, `joint_limits`) natively loadable by `numpy.load()` |
+| **Interactive Browser Playback &amp; Heatmap** | `playback_server.py` | Dual-pane HTML5 Canvas Front/Side articulated FK playback + live 29/31-joint `0.90x` soft-limit heatmap + `.npz` download, available as both `motion-retarget serve` (`127.0.0.1:8770`) and offline `--html-out` |
+| **0.90x Kinematic QA &amp; Clustering** | `kinematic_qa.py`, `clustering.py`, `visualizer.py` | Full `v1.0.0` backward compatibility (`motion-cluster-cli --input ... --k 4 --strict`) |
 
-This module powers `guma retarget` inside **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)**. Need a turnkey performance console with **140,966 indexed motion entries** for Unitree G1? Explore **[GUMA Motion Studio](https://www.lllrobots.com/en/motion-studio.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)**.
+## 📦 Exported `.npz` Interchange Schema (`numpy.load()` / MuJoCo Replay)
+
+| Key | Dtype | Shape | Description |
+| --- | --- | --- | --- |
+| `fps` | `float32` | `(1,)` | Trajectory sample rate (`30–100 Hz`, default `50 Hz`) |
+| `dof_pos` / `joint_pos` | `float32` | `(T, 29)` or `(T, 31)` | Joint positions in official Unitree G1 / H2-X index order (rad) |
+| `dof_vel` / `joint_vel` | `float32` | `(T, 29)` or `(T, 31)` | Central-difference joint velocities (rad/s) |
+| `root_pos` | `float32` | `(T, 3)` | Grounded pelvis position `[x, y, z]` in meters (Z-up) |
+| `root_rot` / `root_quat_wxyz` | `float32` | `(T, 4)` | Pelvis orientation in both `xyzw` and MuJoCo `wxyz` quaternion formats |
+| `root_lin_vel` / `root_ang_vel` | `float32` | `(T, 3)` | Pelvis linear (m/s) and angular (rad/s) velocities |
+| `joint_limits` | `float32` | `(D, 2)` | Per-joint `[lower, upper]` hardware limits (rad) |
+
+Part of the open-source **[GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)**.
+
+## ⚠️ Scope &amp; Safety Notes
+
+- Multi-robot stage choreography is scoped to **Unitree G1** with physical floor rehearsal; **Unitree H2 / H2-X** is scoped to bipedal research and static display.
+- Always validate retargeted `.npz` clips in `unitree_mujoco` / `unitree_rl_mjlab` physics simulation before deploying onto physical hardware with an overhead gantry and wired E-stop.
 
 <details>
-<summary><strong>Development &amp; Local Tests</strong></summary>
+<summary><strong>🛠️ Development &amp; Testing</strong></summary>
 
 ```bash
+# Offline install in a clean venv
+pip install --no-build-isolation --no-deps .
+
+# Run full unit, BVH/NPZ round-trip, numpy/MuJoCo compatibility & HTTP playback test suite
 python3 -IB -m unittest discover -s tests -v
 ```
 
-- Operates on synthetic JSON motion descriptors and ships zero third-party mocap archives.
-- Multi-robot stage choreography is scoped to Unitree G1 with physical floor rehearsal; Unitree H2 / H2-X is scoped to bipedal research and static display.
-
 </details>
 
-## License
+## 📄 License &amp; Maintainer
 
-Code and documentation are released under [Apache-2.0](LICENSE). Commercial software &amp; hardware licensing details are in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Code and documentation are released under the **Apache-2.0 License** ([`LICENSE`](LICENSE)). Commercial details in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: GUMA Robots Studio &amp; GUMA Motion Studio.
