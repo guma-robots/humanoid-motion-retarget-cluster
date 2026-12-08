@@ -16,7 +16,13 @@
 
 ## 🎬 宇树 G1 真机动作迁移与编舞演示
 
-> 点击动图即可观看 **1080P 高清 MP4** 完整片段。
+> 点击下方任意动图即可观看 **1080P 高清 MP4** 完整片段。
+
+<p align="center">
+  <a href="https://www.lllrobots.com/assets/github-media/vid_guma_motion_studio_girlgroup_split_en_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_guma_motion_studio_girlgroup_split.gif" width="96%" alt="AI 多机群舞编舞 vs 真实宇树 G1 群舞左右同屏对比"></a><br>
+  <strong>AI 多机群舞编舞 vs 真实宇树 G1 舞台齐舞（左右同屏对比）</strong><br>
+  <sub>左屏：节拍拆解 → 5 种队形自动生成 → 50 Hz SONIC 1.1 物理防碰与限位门控 → 同步片段导出 · 右屏：多台真实宇树 G1 同步齐舞（点击看 1080P 原片）</sub>
+</p>
 
 <table>
   <tr>
@@ -74,5 +80,5 @@ motion-cluster-cli --input examples/synthetic_motion_descriptors.json --k 4 --ht
 
 ## 📄 开源协议与维护方
 
-代码与文档按 **Apache-2.0 协议**（[`LICENSE`](LICENSE)）开源，商业授权说明见 [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)。
-由 [GUMA Robots](https://www.lllrobots.com/) 维护 — 商业车队与动作软件：GUMA Robots Studio &amp; GUMA Motion Studio。
+基于 **Apache-2.0 协议**（[`LICENSE`](LICENSE)）开源。  
+Maintained by [GUMA Robots](https://www.lllrobots.com/).
