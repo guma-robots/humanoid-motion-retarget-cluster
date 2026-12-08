@@ -1,51 +1,62 @@
-# Humanoid Motion Descriptor `0.90x` QA & Static Cluster Plot Toolkit (`v1.0.0`)
+> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
 
-This repository directly provides a **zero-dependency descriptor-level `0.90x` soft-limit kinematic QA auditor**, deterministic pure-Python k-means & 2D PCA motion feature clustering, and a **static HTML Canvas scatter-plot exporter** for **Unitree G1 EDU (29-DOF) and H2-X (31-DOF)** pipelines in 2026. Maintained by **GUMA Robots** (Shanghai)—builders of **GUMA Robots Studio** and **GUMA Motion Studio**—this Apache-2.0 toolkit ships **16 passing offline unit tests**, a CI `--strict` exit-code gate, and **24 synthetic descriptor samples** (zero raw third-party datasets and zero proprietary motion assets).
+<div align="center">
+  <h1>Humanoid Motion Retarget &amp; Cluster</h1>
+  <p><strong>Motion retargeting quality checks, joint-limit screening, pure-Python clustering, and interactive HTML5 scatter-plot viewer for Unitree G1 and H2-X.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/Robots-Unitree_G1_%7C_H2--X-0F172A?style=flat-square" alt="Unitree G1 and H2-X">
+    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+  </p>
+</div>
 
-## 1. Architecture, Safety Gate & Scope Diagrams
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://www.lllrobots.com/assets/github-media/vid_motion_studio_retarget_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_motion_studio_retarget.gif" width="100%" alt="Physics-Based Motion Retargeting for Unitree G1"></a><br>
+      <strong>Physics Motion Retargeting</strong><br><sub>Click for 1080p clip — video-to-G1 motion transfer</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://www.lllrobots.com/assets/github-media/vid_g1_stage_choreo_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_stage_choreo.gif" width="100%" alt="Unitree G1 Multi-Robot Choreography"></a><br>
+      <strong>Unitree G1 Stage Choreography</strong><br><sub>Click for 1080p clip — multi-G1 synchronized routines</sub>
+    </td>
+  </tr>
+</table>
 
-![Humanoid Motion Descriptor 0.90x QA and Clustering Pipeline](docs/arch_pipeline.svg)
+## What It Does
 
-![Fail-Closed Safety and Pre-Flight Boundary](docs/safety_gate_flow.svg)
+- **Kinematic Safety Screening (`0.90x`)**: Flags motion descriptors that approach joint position, velocity, or balance margins before deployment.
+- **Pure-Python Clustering &amp; PCA**: Groups large motion libraries by kinematic similarity with no external ML runtime required.
+- **Standalone HTML5 Viewer**: Exports a self-contained interactive scatter plot (`motion_clusters.html`) to inspect clusters in any browser.
 
-![Open-Source Scope vs Commercial Studio Products](docs/opencore_scope.svg)
-
-## 2. Open-Source Descriptor Toolkit (`Apache-2.0`) vs. Optional Commercial `GUMA Motion Studio`
-
-| Capability | Open-Source Repository (`Apache-2.0` — Commercial Use Permitted Under Apache-2.0) | Optional Commercial `GUMA Motion Studio` (`Pro` / `Enterprise`) |
-| --- | --- | --- |
-| **`0.90x` Soft-Limit Descriptor QA** | Included: fail-closed validation on `29/31-DOF` joint margins, angular velocity cap (`<=12 rad/s`), and normalized gravity range (`[-1.0, -0.45]`) | Full MuJoCo simulation screening at `0.8x / 1.0x / 1.25x` playback speeds prior to physical rehearsal |
-| **Clustering & Static HTML Plot** | Included: pure-stdlib deterministic clustering & static HTML5 Canvas scatter plot (`24` synthetic descriptors) | Browsing and choreography workflows across **140,966 indexed library entries (with 140,946 simulation-screened in our multi-speed workflow)** |
-| **Multi-Robot Stage Choreography** | Offline descriptor QA and static plot export only | 7-mode performance console and multi-robot G1 EDU stage show orchestration (physical floor rehearsal required) |
-
-## 3. Quick Usage (Zero External Dependencies)
+## ⚡ Quickstart
 
 ```bash
-# 1. Run all 16 deterministic offline unit tests
-python3 -m unittest discover -s tests -v
-
-# 2. Run 0.90x descriptor QA + 4-cluster PCA + static HTML plot (default exits 0; add --strict to exit 1 on any QA failure)
-PYTHONPATH=src python3 -m motion_retarget_cluster.cli --input examples/synthetic_motion_descriptors.json --k 4 --html-out motion_clusters.html --strict
+pip install --no-deps git+https://github.com/guma-robots/humanoid-motion-retarget-cluster.git
+motion-cluster-cli --input examples/synthetic_motion_descriptors.json --k 4 --html-out motion_clusters.html --strict
 ```
 
-## 4. Honest Engineering Boundaries
+## 🚀 Production Choreography with GUMA Motion Studio
 
-- **Synthetic Descriptor Fixtures Only**: This repository operates on JSON motion descriptors and ships zero raw third-party motion-capture archives and zero proprietary commercial choreography clips.
+<p align="center">
+  <img src="https://www.lllrobots.com/assets/github-media/studio_ui_showcase.png" width="96%" alt="GUMA Motion Studio and GUMA Robots Studio Showcase">
+</p>
 
-- **Simulation Screening vs. Physical Stage Rehearsal**: Even in commercial **GUMA Motion Studio**, the simulation-screened motion pool requires physical floor rehearsal prior to live public events. Unitree H2 / H2-X (25p9) remains scoped to bipedal research and static display rather than commercial stage dancing.
+This module powers `guma retarget` inside **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)**. Need a turnkey performance console with **140,966 indexed motion entries** for Unitree G1? Explore **[GUMA Motion Studio](https://www.lllrobots.com/en/motion-studio.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)**.
 
-## 5. Optional Commercial `GUMA Motion Studio`, Hardware Quotes & Live Demos
+<details>
+<summary><strong>Development &amp; Local Tests</strong></summary>
 
-- **Explore GUMA Motion Studio (1080P Walkthroughs)**: <https://www.lllrobots.com/en/motion-studio.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster>
+```bash
+python3 -IB -m unittest discover -s tests -v
+```
 
-- **Unitree Complete-Robot Orders & Written Terms**: Qualified complete Unitree robot orders (`Unitree G1 EDU`, `H2`, `R1`, `Go2 EDU`, `As2 EDU`, `B2`) may include complimentary Pro single-robot entitlements under approved written order terms—see [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+- Operates on synthetic JSON motion descriptors and ships zero third-party mocap archives.
+- Multi-robot stage choreography is scoped to Unitree G1 with physical floor rehearsal; Unitree H2 / H2-X is scoped to bipedal research and static display.
 
-- **Written Quote Within 1 Business Day (EXW / FOB / DDP)**: <https://www.lllrobots.com/en/contact.html?source=g1-edu&utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster#rfq-form>
+</details>
 
-- **Zero-Login 25,645-Point 3D Sandbox & Shanghai Experience Center**: [3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster) · [Shanghai Experience Center](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)
+## License
 
-- **Overseas WhatsApp Business**: [+86 199 0379 9558](https://wa.me/8619903799558?text=Hi%20GUMA%20Robots%2C%20I%20found%20humanoid-motion-retarget-cluster%20on%20GitHub%20and%20would%20like%20a%20GUMA%20Motion%20Studio%20demo%20and%20Unitree%20quote.) · **Hotline**: `+86 400-160-6010`
-
-## 6. License
-
-All source code, tests, synthetic fixtures, documentation, and original SVG diagrams (`docs/*.svg`) in this repository are licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Separate commercial software and hardware bundle terms are described in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Code and documentation are released under [Apache-2.0](LICENSE). Commercial software &amp; hardware licensing details are in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
