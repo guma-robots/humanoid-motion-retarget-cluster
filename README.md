@@ -1,3 +1,5 @@
+> **Companion Open-Source Utility to [`guma-robots/guma-motion-studio`](https://github.com/guma-robots/guma-motion-studio)** — see `guma-motion-studio` for the full multi-scenario whole-body orchestration, neural seam stitching (`~19 ms/seam`), and 50 Hz closed-loop physics anti-jitter system architecture.
+
 <div align="center">
   <h1>Humanoid Motion Retarget &amp; Cluster</h1>
   <p><strong>Zero-dependency BVH / NPZ kinematic retargeter for Unitree G1 (29-DoF) &amp; H2-X (31-DoF), NumPy / MuJoCo interchange <code>.npz</code> exporter, interactive browser skeleton playback &amp; <code>0.90x</code> joint-limit heatmap viewer, and deterministic motion clustering.</strong></p>
@@ -14,25 +16,19 @@
   </p>
 </div>
 
-## 🎬 Real-Hardware Motion Transfer &amp; Choreography Demos
+## 🎬 Kinematic Retargeting &amp; Physics Transfer Demos
 
-> Click any GIF below to view the full **1080p MP4** clip.
-
-<p align="center">
-  <a href="https://www.lllrobots.com/assets/github-media/vid_guma_motion_studio_girlgroup_split_en_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_guma_motion_studio_girlgroup_split.gif" width="96%" alt="AI Multi-Robot Choreography vs Real Unitree G1 — Side-by-Side 4-Step Pipeline"></a><br>
-  <strong>AI Multi-Robot Choreography vs Real Unitree G1 (Side-by-Side)</strong><br>
-  <sub>Left: 4-step beat decomposition, 5-formation synthesis, 50 Hz SONIC 1.1 collision/joint-limit gate &amp; sync export · Right: synchronized physical Unitree G1 stage execution (click for 1080p MP4)</sub>
-</p>
+> Click either preview below to view the full **1080p MP4** real-hardware / physics-verification recording.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_motion_studio_retarget_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_motion_studio_retarget.gif" width="100%" alt="Physics-Based Motion Retargeting for Unitree G1"></a><br>
-      <strong>Motion Retargeting to Unitree G1</strong><br><sub>Kinematic &amp; physics motion transfer workflow (click for 1080p)</sub>
+      <a href="https://www.lllrobots.com/assets/github-media/vid_motion_studio_retarget_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_motion_studio_retarget.gif" width="100%" alt="50 Hz Video-to-Motion Retargeting for Unitree G1"></a><br>
+      <strong>50 Hz Motion Retargeting to Unitree G1</strong><br><sub>Kinematic retargeting, <code>0.90x</code> joint-limit clamping &amp; physics anti-jitter verification (click for 1080p)</sub>
     </td>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_g1_stage_choreo_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_stage_choreo.gif" width="100%" alt="Unitree G1 Multi-Robot Choreography"></a><br>
-      <strong>Unitree G1 Multi-Robot Choreography</strong><br><sub>Synchronized multi-G1 motion library execution (click for 1080p)</sub>
+      <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="100%" alt="Sim-to-Real Physics Stability Transfer on Unitree G1"></a><br>
+      <strong>Sim-to-Real Physics Stability Transfer</strong><br><sub>Closed-loop MuJoCo/SONIC disturbance recovery transferred to physical Unitree G1 (click for 1080p)</sub>
     </td>
   </tr>
 </table>

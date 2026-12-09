@@ -1,3 +1,5 @@
+> **旗舰系统仓 [`guma-robots/guma-motion-studio`](https://github.com/guma-robots/guma-motion-studio) 的纯 Python 开源配套工具** —— 完整多场景全身编排、神经接缝拼接（`~19 ms/seam`）与 50 Hz 闭环物理防抖修复架构请参阅 `guma-motion-studio`。
+
 <div align="center">
   <h1>人形机器人动作重定向与聚类工具</h1>
   <p><strong>零第三方依赖的 BVH / NPZ → 宇树 G1（29-DoF）/ H2-X（31-DoF）运动学重定向器、NumPy / MuJoCo 通用 <code>.npz</code> 导出器、浏览器交互式骨架回放与 <code>0.90x</code> 关节限位热力图预览台，以及确定性动作聚类引擎。</strong></p>
@@ -14,25 +16,19 @@
   </p>
 </div>
 
-## 🎬 宇树 G1 真机动作迁移与编舞演示
+## 🎬 宇树 G1 运动学重定向与 Sim-to-Real 物理验证演示
 
-> 点击下方任意动图即可观看 **1080P 高清 MP4** 完整片段。
-
-<p align="center">
-  <a href="https://www.lllrobots.com/assets/github-media/vid_guma_motion_studio_girlgroup_split_en_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_guma_motion_studio_girlgroup_split.gif" width="96%" alt="AI 多机群舞编舞 vs 真实宇树 G1 群舞左右同屏对比"></a><br>
-  <strong>AI 多机群舞编舞 vs 真实宇树 G1 舞台齐舞（左右同屏对比）</strong><br>
-  <sub>左屏：节拍拆解 → 5 种队形自动生成 → 50 Hz SONIC 1.1 物理防碰与限位门控 → 同步片段导出 · 右屏：多台真实宇树 G1 同步齐舞（点击看 1080P 原片）</sub>
-</p>
+> 点击下方任意预览动图，即可观看 **1080P 高清 MP4** 完整片段。
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_motion_studio_retarget_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_motion_studio_retarget.gif" width="100%" alt="宇树 G1 动作重定向"></a><br>
-      <strong>宇树 G1 动作重定向落地</strong><br><sub>从人体动作到宇树 G1 真机迁移（点击看 1080P）</sub>
+      <a href="https://www.lllrobots.com/assets/github-media/vid_motion_studio_retarget_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_motion_studio_retarget.gif" width="100%" alt="宇树 G1 50 Hz 动作重定向与防抖"></a><br>
+      <strong>50 Hz 动作重定向与物理防抖（Unitree G1）</strong><br><sub>人体动作迁移、<code>0.90x</code> 关节限位钳位与闭环物理校验（点击看 1080P）</sub>
     </td>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_g1_stage_choreo_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_stage_choreo.gif" width="100%" alt="宇树 G1 多机同步编舞"></a><br>
-      <strong>宇树 G1 多机舞台编舞</strong><br><sub>多台 G1 动作库同步执行实拍（点击看 1080P）</sub>
+      <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="100%" alt="宇树 G1 Sim-to-Real 物理稳定性迁移"></a><br>
+      <strong>Sim-to-Real 物理抗扰稳定性迁移</strong><br><sub>MuJoCo/SONIC 闭环抗扰动平衡策略实机迁移验证（点击看 1080P）</sub>
     </td>
   </tr>
 </table>
