@@ -31,7 +31,7 @@
     </td>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="100%" alt="Sim-to-Real Physics Stability Transfer on Unitree G1"></a><br>
-      <strong>Sim-to-Real Physics Stability Transfer</strong><br><sub>Closed-loop MuJoCo/SONIC disturbance recovery transferred to physical Unitree G1 (click for 1080p)</sub>
+      <strong>Sim-to-Real Physics Stability Transfer</strong><br><sub>Closed-loop MuJoCo 50 Hz closed-loop disturbance recovery transferred to physical Unitree G1 (click for 1080p)</sub>
     </td>
   </tr>
 </table>

@@ -28,7 +28,7 @@
     </td>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="100%" alt="宇树 G1 Sim-to-Real 物理稳定性迁移"></a><br>
-      <strong>Sim-to-Real 物理抗扰稳定性迁移</strong><br><sub>MuJoCo/SONIC 闭环抗扰动平衡策略实机迁移验证（点击看 1080P）</sub>
+      <strong>Sim-to-Real 物理抗扰稳定性迁移</strong><br><sub>MuJoCo 50 Hz 闭环抗扰动平衡策略实机迁移验证（点击看 1080P）</sub>
     </td>
   </tr>
 </table>

@@ -29,7 +29,7 @@ def export_cluster_html(report: Dict[str, Any], out_html: Path) -> Dict[str, Any
     <p class="meta" id="summary"></p>
     <canvas id="plot" width="960" height="480"></canvas>
     <p class="meta">Open-source Descriptor QA &amp; Static Cluster Plot (Apache-2.0) by <strong>GUMA Robots</strong> &middot;
-    Explore commercial choreography workflows: <a href="https://www.lllrobots.com/en/motion-studio.html?utm_source=github&amp;utm_medium=cluster_viz&amp;utm_campaign=humanoid-motion-retarget-cluster">GUMA Motion Studio</a>.</p>
+    Explore commercial choreography workflows: <a href="https://www.lllrobots.com/en/motion-studio.html?utm_source=github&amp;utm_medium=cluster_viz&amp;utm_campaign=humanoid-motion-retarget-cluster">Motion Studio</a>.</p>
   </div>
   <script>
     const DATA = {payload};
