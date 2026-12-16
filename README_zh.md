@@ -16,6 +16,9 @@
   </p>
 </div>
 
+> **⚡ 1 行命令 30 秒跑通（零第三方依赖）**：`pip install git+https://github.com/guma-robots/humanoid-motion-retarget-cluster.git && motion-retarget retarget --robot g1_29dof --fps 50 --out g1_walk_wave.npz --html-out preview.html --strict`  
+> **⭐ 点击右上角 Star 收藏**追踪 2026 宇树 G1/H2-X 重定向与 `.npz` 更新 · **💬 [动作重定向问答](https://github.com/guma-robots/humanoid-motion-retarget-cluster/discussions)** · **📦 [宇树 G1 / H2-X 整机采购与报价](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)** · **🔍 [48 项二手验机指南](https://robotandpet.com/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)**
+
 ## 🎬 宇树 G1 运动学重定向与 Sim-to-Real 物理验证演示
 
 > 点击下方任意预览动图，即可观看 **1080P 高清 MP4** 完整片段。
@@ -78,3 +81,12 @@ motion-cluster-cli --input examples/synthetic_motion_descriptors.json --k 4 --ht
 
 基于 **Apache-2.0 协议**（[`LICENSE`](LICENSE)）开源。  
 Maintained by [GUMA Robots](https://www.lllrobots.com/).
+
+---
+
+## 配套开源生态与免登录在线工作台
+
+- **免登录在线交互工作台**：[Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [DAQ Center](https://www.lllrobots.com/daq-demo/)
+- **2026 选型问答中心与开源工具**：[`lllrobots.com/guides/`](https://www.lllrobots.com/guides/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)（8 大赛道全指南） · [`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit)（`v1.0.0` 具身数采质检） · [`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli)（`v1.0.0` 48 项二手验机） · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics)（`v1.1.0` 全栈索引）
+- **Hugging Face 开源基准数据集**：[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench) · [`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark) · [`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench) · [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)
+- **整机采购与维保生态**：[鼓马机器人商务报价 (`EXW/FOB/DDP`)](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster) · [GoomRobot](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster) · [机复宝 JiFuBao (`48 项验机`)](https://robotandpet.com/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)
