@@ -22,6 +22,19 @@
 > **⚡ 1-Line 30-Second Quickstart (`0` Deps)**: `pip install git+https://github.com/guma-robots/humanoid-motion-retarget-cluster.git && motion-retarget retarget --robot g1_29dof --fps 50 --out g1_walk_wave.npz --html-out preview.html --strict`  
 > **⭐ Star this repo** to track 2026 G1/H2-X retargeting & MuJoCo `.npz` releases · **💬 [Motion & SDK2 Q&A](https://github.com/guma-robots/humanoid-motion-retarget-cluster/discussions)** · **📦 [Unitree G1 / H2-X Quote (`EXW/FOB/DDP`)](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)** · **🔍 [48-Pt Used Inspection](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-motion-retarget-cluster)**
 
+
+<!-- R47_2026_VISUAL_HERO:START -->
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" align="center"><img src="https://www.lllrobots.com/assets/media/real_20261218_coca_cola_baku_show.webp" alt="Unitree G1 stage motion retargeting showcase 2026"><br><sub><strong>2026 Real Hardware Field Clip</strong> · <a href="https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster">Robots Studio Sandbox</a></sub></td>
+      <td width="50%" align="center"><img src="https://www.lllrobots.com/assets/media/real_20261218_yuyuan_taichi_g1.webp" alt="Unitree G1 balance retargeting verification 2026"><br><sub><strong>Export, Duty &amp; 48-Pt Used Guides</strong> · <a href="https://robotandpet.com/en/guides/eu-ce-vat-ddp-robot-import.html?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster">EU CE/DDP Guide</a> · <a href="https://robotandpet.com/guides/faq.html?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster">中文 FAQ</a></sub></td>
+    </tr>
+  </table>
+  <p><strong>30-Second Quickstart:</strong> <code>git clone https://github.com/guma-robots/humanoid-motion-retarget-cluster.git && cd humanoid-motion-retarget-cluster && python3 -m unittest discover -s tests</code></p>
+  <p><a href="https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster"><strong>DAQ Center (No Login)</strong></a> · <a href="https://www.lllrobots.com/motion-demo/?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster"><strong>Motion Studio Demo</strong></a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster"><strong>GUMA Fleet Quote</strong></a> · <a href="https://robotandpet.com/en/guides/brand-unitree.html?utm_source=github&utm_medium=readme_r47&utm_campaign=humanoid-motion-retarget-cluster"><strong>JiFuBao Unitree 48-Pt Guide</strong></a></p>
+</div>
+<!-- R47_2026_VISUAL_HERO:END -->
 ## 🎬 Kinematic Retargeting &amp; Physics Transfer Demos
 
 > Click either preview below to view the full **1080p MP4** real-hardware / physics-verification recording.
